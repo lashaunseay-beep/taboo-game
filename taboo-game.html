@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Marketing Taboo Live</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: black;
+    color: white;
+    text-align: center;
+}
+
+h1 {
+    background: gold;
+    color: black;
+    padding: 15px;
+    margin: 0;
+}
+
+.timer {
+    font-size: 80px;
+    margin-top: 20px;
+    color: yellow;
+}
+
+.card {
+    margin-top: 40px;
+    font-size: 36px;
+}
+
+.hidden {
+    display: none;
+}
+
+.alert {
+    font-size: 80px;
+    color: red;
+    margin-top: 150px;
+}
+</style>
+
+</head>
+
+<body>
+
+<h1>🎤 MARKETING TABOO LIVE 🎤</h1>
+
+<div id="game">
+    <div class="timer" id="timer">60</div>
+    <div class="card" id="card"></div>
+</div>
+
+<div id="timesup" class="hidden">
+    <div class="alert">🚨 TIME’S UP 🚨</div>
+</div>
+
+<!-- Sounds -->
+<audio id="tick" src="https://www.soundjay.com/clock/sounds/clock-ticking-01.mp3" loop></audio>
+<audio id="buzz" src="https://www.soundjay.com/misc/sounds/fail-buzzer-02.mp3"></audio>
+
+<script>
+
+// 🔥 ADD YOUR FULL 100 CARDS HERE
+const cards = [
+{term:"Segmentation", forbidden:"group, divide, customers, split", clue:"breaking a big audience"},
+{term:"Branding", forbidden:"logo, name, identity, symbol", clue:"makes product stand out"},
+{term:"Supply Chain", forbidden:"flow, goods, supplier, logistics", clue:"moves products end to end"},
+{term:"CRM", forbidden:"customers, data, system, tracking", clue:"builds loyalty"},
+{term:"Target Market", forbidden:"audience, focus, niche, group", clue:"who you aim for"}
+];
+
+// 🎲 RANDOM CARD
+function getRandomCard() {
+    return cards[Math.floor(Math.random() * cards.length)];
+}
+
+let time = 60;
+
+// 🎮 MAIN GAME LOOP
+function startRound() {
+
+    document.getElementById("game").classList.remove("hidden");
+    document.getElementById("timesup").classList.add("hidden");
+
+    let card = getRandomCard();
+
+    document.getElementById("card").innerHTML =
+        "<b>TERM:</b> " + card.term +
+        "<br><br><b>FORBIDDEN:</b> " + card.forbidden +
+        "<br><br><b>CLUE:</b> " + card.clue;
+
+    time = 60;
+    document.getElementById("timer").innerText = time;
+
+    document.getElementById("tick").play();
+
+    let countdown = setInterval(() => {
+        time--;
+        document.getElementById("timer").innerText = time;
+
+        if(time <= 0){
+            clearInterval(countdown);
+            document.getElementById("tick").pause();
+            document.getElementById("buzz").play();
+
+            document.getElementById("game").classList.add("hidden");
+            document.getElementById("timesup").classList.remove("hidden");
+
+            setTimeout(startRound, 3000); // 🔁 auto next round
+        }
+
+    }, 1000);
+}
+
+// 🚀 START GAME
+startRound();
+
+</script>
+
+</body>
+</html>
